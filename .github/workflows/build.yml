@@ -89,6 +89,15 @@ jobs:
       - name: Numero di versione che cresce a ogni build
         run: sed -i "s/<widget /<widget android-versionCode=\"$((100000 + ${{ github.run_number }}))\" /" config.xml
 
+      - name: Avviso «Nuova versione» (numero della build e versione con dedica)
+        env:
+          COD: ${{ matrix.dedica }}
+        run: |
+          SUF=""; [ -n "$COD" ] && SUF="-$(echo "$COD" | tr 'A-Z' 'a-z')"
+          sed -i "s/var BUILD = 0;/var BUILD = ${{ github.run_number }};/; s/var SUFFISSO = '';/var SUFFISSO = '$SUF';/" www/js/aggiorna.js
+          grep -q "var BUILD = ${{ github.run_number }};" www/js/aggiorna.js
+          grep -q "var SUFFISSO = '$SUF';" www/js/aggiorna.js
+
       - name: Configura la firma fissa (stessa chiave a ogni build)
         run: |
           cat > build.json <<EOF

@@ -4,6 +4,9 @@
   <description>Gioca, impara e guadagna tempo di telefono.</description>
   <content src="index.html" />
   <allow-intent href="market:*" />
+  <!-- avviso «Nuova versione»: legge il numero da GitHub e apre lo scarico nel browser -->
+  <allow-intent href="https://*/*" />
+  <access origin="https://api.github.com" />
   <preference name="Orientation" value="portrait" />
   <preference name="errorUrl" value="https://localhost/index.html" />
   <preference name="android-minSdkVersion" value="24" />

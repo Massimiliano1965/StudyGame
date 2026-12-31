@@ -1523,6 +1523,8 @@
       <button class="btn ghost" data-act="close">Annulla</button>`);
   }
 
+  window.chiediPinGenitori = (titolo, cb) => { if (profile) askPin(titolo, cb); else cb(); };   // usata da aggiorna.js
+
   const fmtSec = t => { const m = Math.round(t / 60), h = Math.floor(m / 60); return h ? `${h} h ${String(m % 60).padStart(2, "0")} min` : `${m} min`; };
   function openHelp() {
     openModal(`<h2>🙋 Aiuto dei genitori</h2><p>Regala dei minuti oppure togli per oggi la penalità delle risposte sbagliate.</p>
